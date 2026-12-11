@@ -594,3 +594,60 @@ table.data-list {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
     outline: none;
 }
+
+/* ===== Image slides (Online Access, e-Share Notifier) ===== */
+/* Same height as the Christmas banner on desktop; the artwork sits in the
+   centre on the brand navy. */
+.fr-img-slide {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1923 / 817;
+    background: linear-gradient(90deg, #071a3d 0%, #0d2b5e 50%, #071a3d 100%);
+}
+
+.fr-img-frame {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    height: 100%;
+    aspect-ratio: var(--fr-ar);
+    transform: translateX(-50%);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+}
+
+.fr-img-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fr-img-hotspot {
+    position: absolute;
+    z-index: 3;
+    border-radius: 999px;
+    font-size: 0;
+    color: transparent;
+    overflow: hidden;
+}
+
+.fr-img-hotspot:hover,
+.fr-img-hotspot:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+    outline: none;
+}
+
+/* On phones, show the artwork full width at its own shape. */
+@media (max-width: 767.98px) {
+    .fr-img-slide {
+        aspect-ratio: var(--fr-ar);
+    }
+
+    .fr-img-frame {
+        position: relative;
+        left: 0;
+        width: 100%;
+        transform: none;
+        box-shadow: none;
+    }
+}
